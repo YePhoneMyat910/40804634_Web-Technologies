@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendSmart — Spending Psychology</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f1a;
+      --card: #161828;
+      --border: rgba(255,255,255,0.1);
+      --purple: #7c6bff;
+      --green: #00d4a0;
+      --orange: #ff8c42;
+      --white: #eeeef8;
+      --muted: rgba(238,238,248,0.5);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .logo-mark {
+      background: var(--purple);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-name .accent { color: var(--purple); }
+
+    nav { display: flex; gap: 8px; }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      background: rgba(255,140,66,0.15);
+      color: var(--orange);
+    }
+
+    /* --- HERO --- */
+    .hero {
+      text-align: center;
+      padding: 70px 20px 50px;
+    }
+
+    .eyebrow {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em { font-style: normal; color: var(--orange); }
+    .hero p { color: var(--muted); font-size: 1.1rem; }
+
+    /* --- CONTENT --- */
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* --- INTRO BANNER --- */
+    .intro-banner {
+      background: rgba(255,140,66,0.08);
+      border: 1px solid rgba(255,140,66,0.25);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .intro-banner p { color: var(--muted); line-height: 1.7; }
+    .intro-banner strong { color: var(--orange); }
+
+    /* --- BIAS CARDS GRID --- */
+    .bias-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .bias-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .bias-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-3px);
+    }
+
+    .bias-emoji { font-size: 2rem; margin-bottom: 12px; }
+    .bias-name  { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .bias-def   { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+
+    .bias-tag {
+      background: rgba(255,140,66,0.12);
+      color: var(--orange);
+      border: 1px solid rgba(255,140,66,0.25);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    /* --- SELF CHECK --- */
+    .check-section h2 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+
+    .check-section h2 em { font-style: normal; color: var(--orange); }
+
+    .question {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .question:hover { border-color: var(--purple); }
+
+    .q-box {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--muted);
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .question.checked .q-box {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    .question.checked .q-text { color: var(--muted); text-decoration: line-through; }
+
+    .q-text { font-size: 14px; color: var(--white); line-height: 1.5; }
+
+    /* --- SCORE BOX --- */
+    .score-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .score-box .big { font-size: 3rem; font-weight: 700; color: var(--orange); }
+    .score-box .label { color: var(--muted); margin-top: 8px; }
+    .score-box .verdict {
+      margin-top: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .cta {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .btn {
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.85; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 14px 16px; }
+      .bias-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">
+      <div class="logo-mark">$</div>
+      <span class="logo-name">SPEND<span class="accent">SMART</span></span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="learn.html">Learn</a>
+      <a href="psychology.html" class="active">Psychology</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">⬥ INSIDE YOUR BRAIN ⬥</div>
+    <h1>Why your brain <em>loves</em> bad spending</h1>
+    <p>Understanding these biases is the first step to beating them.</p>
+  </section>
+
+  <div class="content">
+
+    <div class="intro-banner">
+      <p>
+        Before you open your wallet, your brain has already made the decision.
+        <strong>Behavioral science</strong> shows that we are predictably irrational 
+        and the marketing industry knows every single trick. Here's how to fight back.
+      </p>
+    </div>
+
+    <!-- Bias Cards -->
+    <div class="bias-grid">
+
+      <div class="bias-card">
+        <div class="bias-emoji">🛒</div>
+        <div class="bias-name">Impulse Buying</div>
+        <div class="bias-def">A purchase made without planning. Triggered by emotion, not logic. Retail environments are carefully designed to create it.</div>
+        <span class="bias-tag">Very Common</span>
+      </div>
+
+      <div class="bias-card">
+        <div class="bias-emoji">⚓</div>
+        <div class="bias-name">Anchoring Effect</div>
+        <div class="bias-def">You see "$500" crossed out and "$200" next to it. Suddenly $200 feels like a deal even if it was always $200.</div>
+        <span class="bias-tag">Retail Trap</span>
+      </div>
+
+      <div class="bias-card">
+        <div class="bias-emoji">😨</div>
+        <div class="bias-name">FOMO Spending</div>
+        <div class="bias-def">Fear of missing out drives purchases. "Everyone has this." "Limited time only." These phrases are designed to bypass rational thinking.</div>
+        <span class="bias-tag">Social Pressure</span>
+      </div>
+
+      <div class="bias-card">
+        <div class="bias-emoji">📈</div>
+        <div class="bias-name">Lifestyle Inflation</div>
+        <div class="bias-def">As your income grows, so do your expenses. You get a raise and somehow end up just as broke. The goalposts keep moving.</div>
+        <span class="bias-tag">Slow Drain</span>
+      </div>
+
+      <div class="bias-card">
+        <div class="bias-emoji">❤️</div>
+        <div class="bias-name">Emotional Spending</div>
+        <div class="bias-def">Shopping to fix a feeling boredom, sadness, stress, even happiness. The purchase is a mood regulator, not a real need.</div>
+        <span class="bias-tag">Habit Loop</span>
+      </div>
+
+      <div class="bias-card">
+        <div class="bias-emoji">🧠</div>
+        <div class="bias-name">The Justify Mindset</div>
+        <div class="bias-def">You've already decided to buy. Now your brain works backwards to find reasons why it's a smart choice. Hello, Hype Man mode.</div>
+        <span class="bias-tag">Post-Decision</span>
+      </div>
+
+    </div>
+
+    <!-- Self-Check Quiz -->
+    <div class="check-section">
+      <h2>🧪 Before You Buy — <em>Self Check</em></h2>
+      <p style="color: var(--muted); margin-bottom: 20px; font-size: 14px;">Check each box honestly before making a purchase. More checks = more caution needed.</p>
+
+      <div class="question" onclick="toggleCheck(this)">
+        <div class="q-box">✓</div>
+        <div class="q-text">I'm buying this because I'm bored, stressed, or sad right now</div>
+      </div>
+
+      <div class="question" onclick="toggleCheck(this)">
+        <div class="q-box">✓</div>
+        <div class="q-text">I saw this on social media or a friend has one</div>
+      </div>
+
+      <div class="question" onclick="toggleCheck(this)">
+        <div class="q-box">✓</div>
+        <div class="q-text">There's a "sale" or "limited time" tag on it</div>
+      </div>
+
+      <div class="question" onclick="toggleCheck(this)">
+        <div class="q-box">✓</div>
+        <div class="q-text">I haven't thought about this purchase for more than 24 hours</div>
+      </div>
+
+      <div class="question" onclick="toggleCheck(this)">
+        <div class="q-box">✓</div>
+        <div class="q-text">I can't clearly answer "how many times will I use this per year?"</div>
+      </div>
+
+      <div class="question" onclick="toggleCheck(this)">
+        <div class="q-box">✓</div>
+        <div class="q-text">I'm already making excuses for why this is a good idea</div>
+      </div>
+
+      <div class="score-box">
+        <div class="big" id="scoreNum">0/6</div>
+        <div class="label">boxes checked</div>
+        <div class="verdict" id="scoreVerdict"></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a href="index.html" class="btn">Run the Full Analysis →</a>
+    </div>
+
+  </div>
+
+  <footer>SpendSmart  making financial decisions less painful, one purchase at a time.</footer>
+
+  <script>
+    function toggleCheck(el) {
+      el.classList.toggle('checked');
+      updateScore();
+    }
+
+    function updateScore() {
+      var checked = document.querySelectorAll('.question.checked').length;
+      var total = document.querySelectorAll('.question').length;
+      document.getElementById('scoreNum').textContent = checked + '/' + total;
+
+      var verdictEl = document.getElementById('scoreVerdict');
+      verdictEl.style.display = 'block';
+
+      if (checked === 0) {
+        verdictEl.textContent = '✅ Looks clean! Run the numbers to be sure.';
+        verdictEl.style.color = '#00d4a0';
+      } else if (checked <= 2) {
+        verdictEl.textContent = '⚠️ A few yellow flags. Sleep on it.';
+        verdictEl.style.color = '#ff8c42';
+      } else {
+        verdictEl.textContent = '🚨 Emotional buy alert! Use SpendSmart before you click checkout.';
+        verdictEl.style.color = '#ff5555';
+      }
+    }
+  </script>
+
+</body>
+</html>

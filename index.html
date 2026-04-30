@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendSmart — Financial Reality Analyzer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style/style.css" />
+</head>
+<body>
+
+  <!-- top bar -->
+  <header>
+    <div class="logo">
+      <div class="logo-mark">$</div>
+      <span class="logo-name">SPEND<span class="accent">SMART</span></span>
+    </div>
+    <nav style="display:flex; gap:6px;">
+      <a href="about.html" style="color:rgba(238,238,248,0.5); text-decoration:none; padding:6px 14px; border-radius:20px; font-size:14px; transition:all 0.2s;" onmouseover="this.style.background='rgba(124,107,255,0.15)';this.style.color='#7c6bff'" onmouseout="this.style.background='transparent';this.style.color='rgba(238,238,248,0.5)'">About</a>
+      <a href="learn.html" style="color:rgba(238,238,248,0.5); text-decoration:none; padding:6px 14px; border-radius:20px; font-size:14px; transition:all 0.2s;" onmouseover="this.style.background='rgba(124,107,255,0.15)';this.style.color='#7c6bff'" onmouseout="this.style.background='transparent';this.style.color='rgba(238,238,248,0.5)'">Learn</a>
+      <a href="psychology.html" style="color:rgba(238,238,248,0.5); text-decoration:none; padding:6px 14px; border-radius:20px; font-size:14px; transition:all 0.2s;" onmouseover="this.style.background='rgba(124,107,255,0.15)';this.style.color='#7c6bff'" onmouseout="this.style.background='transparent';this.style.color='rgba(238,238,248,0.5)'">Psychology</a>
+    </nav>
+  </header>
+
+  <!-- hero section -->
+  <section class="hero">
+    <div class="hero-eyebrow">⬥ BEFORE YOU BUY ⬥</div>
+    <h1>Know the <em>real</em> cost of everything you buy</h1>
+    <p>Three tools. One purchase. Full financial clarity.</p>
+    <div class="hero-features">
+      <div class="feat-pill">⏳ Time Machine</div>
+      <div class="feat-pill">📐 Cost Per Use</div>
+      <div class="feat-pill">⚖️ Trade-Off Menu</div>
+    </div>
+  </section>
+
+  <!-- multistep form -->
+  <main class="card-wrap">
+    <div class="card">
+
+      <!-- progress bar -->
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-steps">
+          <div class="step-dot active" id="ps1"><span>1</span><small>Your Money</small></div>
+          <div class="step-dot"        id="ps2"><span>2</span><small>The Purchase</small></div>
+          <div class="step-dot"        id="ps3"><span>3</span><small>Usage</small></div>
+        </div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="step" id="step1">
+        <div class="step-label">STEP 01 / 03</div>
+        <h2>Your finances</h2>
+        <p class="step-sub">We need your income to show how many hours of work this purchase costs.</p>
+
+        <div class="field">
+          <label>Monthly take-home income</label>
+          <div class="input-wrap">
+            <span class="prefix">$</span>
+            <input type="number" id="income" placeholder="3500" min="1" />
+          </div>
+          <div class="hint" id="wageHint"></div>
+        </div>
+
+        <div class="field">
+          <label>Your name <span class="optional">(optional)</span></label>
+          <input type="text" id="userName" placeholder="Alex" />
+        </div>
+
+        <button class="btn-primary" onclick="goStep(2)">Continue →</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step hidden" id="step2">
+        <div class="step-label">STEP 02 / 03</div>
+        <h2>The purchase</h2>
+        <p class="step-sub">Tell us what you want to buy and how much it costs.</p>
+
+        <div class="field">
+          <label>What are you buying?</label>
+          <input type="text" id="itemName" placeholder="e.g. MacBook Pro, Coffee Machine…" />
+        </div>
+
+        <div class="field">
+          <label>How much does it cost?</label>
+          <div class="input-wrap">
+            <span class="prefix">$</span>
+            <input type="number" id="itemCost" placeholder="1299" min="0.01" step="0.01" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Category</label>
+          <div class="cat-grid">
+            <button class="cat active" data-cat="tech">💻 Tech</button>
+            <button class="cat" data-cat="food">☕ Food &amp; Drink</button>
+            <button class="cat" data-cat="fashion">👗 Fashion</button>
+            <button class="cat" data-cat="fitness">🏋️ Fitness</button>
+            <button class="cat" data-cat="gaming">🎮 Gaming</button>
+            <button class="cat" data-cat="beauty">💅 Beauty</button>
+            <button class="cat" data-cat="travel">✈️ Travel</button>
+            <button class="cat" data-cat="home">🏠 Home</button>
+            <button class="cat" data-cat="car">🚗 Transport</button>
+            <button class="cat" data-cat="other">🎲 Other</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-ghost" onclick="goStep(1)">← Back</button>
+          <button class="btn-primary" onclick="goStep(3)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step hidden" id="step3">
+        <div class="step-label">STEP 03 / 03</div>
+        <h2>Usage &amp; horizon</h2>
+        <p class="step-sub">Be honest — how many times a year will you actually use this?</p>
+
+        <div class="field">
+          <label>Times per year you'll use this</label>
+          <div class="slider-wrap">
+            <div class="uses-display" id="usesDisplay">24</div>
+            <input type="range" id="usesSlider" min="1" max="365" value="24" />
+            <div class="uses-ticks">
+              <span onclick="setUses(1)">1×</span>
+              <span onclick="setUses(12)">12×</span>
+              <span onclick="setUses(52)">52×</span>
+              <span onclick="setUses(104)">104×</span>
+              <span onclick="setUses(365)">365×</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Investment horizon</label>
+          <div class="horizon-grid">
+            <button class="horizon-btn sel" data-years="5">5 yrs</button>
+            <button class="horizon-btn sel" data-years="10">10 yrs</button>
+            <button class="horizon-btn"     data-years="20">20 yrs</button>
+            <button class="horizon-btn"     data-years="30">30 yrs</button>
+          </div>
+          <div class="hint">Pick one or more. Used for the investment comparison.</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-ghost" onclick="goStep(2)">← Back</button>
+          <button class="btn-analyze" onclick="runAnalysis()">Analyze My Purchase ◈</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- loading screen -->
+  <div class="loading-screen hidden" id="loadingScreen">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p id="loadingMsg">Running the numbers…</p>
+      <div class="loading-track">
+        <div class="loading-bar" id="loadingBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- results section -->
+  <section class="results hidden" id="results">
+
+    <!-- summary bar -->
+    <div class="summary-bar">
+      <div class="sum-item"><span class="sum-label">Item</span>          <span id="sumItem">—</span></div>
+      <div class="divider"></div>
+      <div class="sum-item"><span class="sum-label">Cost</span>          <span id="sumCost">—</span></div>
+      <div class="divider"></div>
+      <div class="sum-item"><span class="sum-label">Hours of Work</span> <span class="highlight" id="sumHours">—</span></div>
+      <div class="divider"></div>
+      <div class="sum-item"><span class="sum-label">% of Income</span>   <span id="sumPercent">—</span></div>
+    </div>
+
+    <!-- live currency strip -->
+    <div class="currency-strip hidden" id="currencyStrip"></div>
+
+    <!-- spirit animal -->
+    <div class="spirit-banner hidden" id="spiritBanner">
+      <div class="spirit-left">
+        <div class="spirit-emoji" id="spiritEmoji">🦅</div>
+        <div>
+          <div class="spirit-title" id="spiritTitle">Loading…</div>
+          <div class="spirit-desc"  id="spiritDesc"></div>
+        </div>
+      </div>
+      <div class="spirit-badge">SPIRIT ANIMAL</div>
+    </div>
+
+    <!-- Feature 1 Time Machine -->
+    <div class="panel panel-time">
+      <div class="panel-header">
+        <div class="panel-icon">⏳</div>
+        <div>
+          <div class="panel-eyebrow">FEATURE 01</div>
+          <h2>The Time Machine</h2>
+          <p>What this money becomes if you invest it instead — at 7% annual return.</p>
+        </div>
+      </div>
+      <div id="timeCards"></div>
+      <div class="chart-wrap"><canvas id="growthChart" height="180"></canvas></div>
+      <div id="timeComparisons"></div>
+    </div>
+
+    <!-- Feature 2 Cost Per Use -->
+    <div class="panel panel-cpu">
+      <div class="panel-header">
+        <div class="panel-icon">📐</div>
+        <div>
+          <div class="panel-eyebrow">FEATURE 02</div>
+          <h2>Cost Per Use Predictor</h2>
+          <p>Is this a smart buy or a money sink? Drag the slider and find out.</p>
+        </div>
+      </div>
+      <div class="cpu-main">
+        <div class="cpu-big">
+          <div class="cpu-amount" id="cpuAmount">—</div>
+          <div class="cpu-unit">per use</div>
+        </div>
+        <div class="cpu-meta">
+          <div class="cpu-row"><span>Uses per year</span>      <strong id="cpuUsesYear">—</strong></div>
+          <div class="cpu-row"><span>Cost per day used</span>  <strong id="cpuPerDay">—</strong></div>
+          <div class="cpu-row"><span>Equivalent coffees</span> <strong id="cpuCoffees">—</strong></div>
+        </div>
+      </div>
+      <div class="value-meter">
+        <div class="vm-top">
+          <span>VALUE METER</span>
+          <span id="vmVerdict">—</span>
+        </div>
+        <div class="vm-track"><div class="vm-fill" id="vmFill"></div></div>
+        <div class="vm-scale"><span>💸 Money Pit</span><span>😐 Okay</span><span>🏆 Smart Buy</span></div>
+      </div>
+      <div class="cpu-slider-section">
+        <label>Drag to change use frequency — watch the value update live</label>
+        <input type="range" id="cpuSlider" min="1" max="365" value="24" />
+        <div class="hint" id="cpuSliderHint"></div>
+      </div>
+      <div id="benchmarkTable"></div>
+    </div>
+
+    <!-- Feature 3 Trade-Off Menu -->
+    <div class="panel panel-trade" id="panelTradeoff">
+      <div class="panel-header">
+        <div class="panel-icon">⚖️</div>
+        <div>
+          <div class="panel-eyebrow">FEATURE 03</div>
+          <h2>The Trade-Off Menu</h2>
+          <p>What real-world things you're giving up by making this purchase.</p>
+          <div class="toggle-row">
+            <span>Absurd Mode</span>
+            <button class="toggle-btn" id="absurdToggle" onclick="toggleAbsurdMode()" aria-pressed="false">
+              <span class="toggle-knob"></span>
+            </button>
+            <span id="absurdTag">Practical</span>
+          </div>
+        </div>
+      </div>
+      <div id="tradeoffIntro"></div>
+      <div class="tradeoff-grid" id="tradeoffGrid"></div>
+      <div class="tradeoff-highlight" id="tradeoffHighlight"></div>
+    </div>
+
+    <!-- Hype Man -->
+    <div class="hype-row">
+      <button class="btn-hype" onclick="openHypeMan()">
+        🎤 Help me justify this <span class="badge">HYPE MAN</span>
+      </button>
+    </div>
+
+    <!-- Reset -->
+    <div class="reset-row">
+      <button class="btn-reset" onclick="resetApp()">↺ Analyze Another Purchase</button>
+    </div>
+
+  </section>
+
+  <!-- history -->
+  <section class="history hidden" id="historySection">
+    <div class="history-title">Your Purchase History</div>
+    <div id="historyList"></div>
+  </section>
+
+  <!-- hype man modal -->
+  <div class="modal hidden" id="hypeModal" onclick="closeHypeModal(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeHypeManBtn()">✕</button>
+      <div class="modal-eyebrow">🎤 YOUR DEFENSE ATTORNEY SPEAKS</div>
+      <div class="hype-emoji" id="hypeEmoji">🔥</div>
+      <div id="hypeSpeech"></div>
+      <div class="hype-verdict" id="hypeVerdict"></div>
+      <button class="btn-another" onclick="newHype()">Give me another argument 🎲</button>
+    </div>
+  </div>
+
+  <!-- toast message -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- explore more pages -->
+  <section style="max-width:860px; margin:0 auto; padding:40px 20px 60px;">
+    <div style="text-align:center; margin-bottom:28px;">
+      <div style="color:#7c6bff; font-size:12px; font-weight:600; letter-spacing:3px; margin-bottom:10px;">⬥ EXPLORE MORE ⬥</div>
+      <h2 style="font-size:1.6rem; font-weight:700;">There's more to SpendSmart</h2>
+      <p style="color:rgba(238,238,248,0.5); margin-top:8px;">Learn the ideas behind the tool, or dive into the science of why we overspend.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px;">
+
+      <a href="about.html" style="text-decoration:none;">
+        <div style="background:#161828; border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:28px; transition:border-color 0.2s, transform 0.2s;" onmouseover="this.style.borderColor='#7c6bff';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.transform='translateY(0)'">
+          <div style="font-size:2rem; margin-bottom:14px;">🏠</div>
+          <div style="font-size:1rem; font-weight:700; color:#eeeef8; margin-bottom:8px;">About SpendSmart</div>
+          <div style="font-size:13px; color:rgba(238,238,248,0.5); line-height:1.6;">Why we built this, the problem we're solving, and the philosophy behind every feature.</div>
+          <div style="margin-top:16px; color:#7c6bff; font-size:13px; font-weight:600;">Read more →</div>
+        </div>
+      </a>
+
+      <a href="learn.html" style="text-decoration:none;">
+        <div style="background:#161828; border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:28px; transition:border-color 0.2s, transform 0.2s;" onmouseover="this.style.borderColor='#00d4a0';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.transform='translateY(0)'">
+          <div style="font-size:2rem; margin-bottom:14px;">📚</div>
+          <div style="font-size:1rem; font-weight:700; color:#eeeef8; margin-bottom:8px;">Financial Education</div>
+          <div style="font-size:13px; color:rgba(238,238,248,0.5); line-height:1.6;">Compound interest, opportunity cost, cost per use thinking explained simply.</div>
+          <div style="margin-top:16px; color:#00d4a0; font-size:13px; font-weight:600;">Start learning →</div>
+        </div>
+      </a>
+
+      <a href="psychology.html" style="text-decoration:none;">
+        <div style="background:#161828; border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:28px; transition:border-color 0.2s, transform 0.2s;" onmouseover="this.style.borderColor='#ff8c42';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.transform='translateY(0)'">
+          <div style="font-size:2rem; margin-bottom:14px;">🧠</div>
+          <div style="font-size:1rem; font-weight:700; color:#eeeef8; margin-bottom:8px;">Spending Psychology</div>
+          <div style="font-size:13px; color:rgba(238,238,248,0.5); line-height:1.6;">Why your brain loves bad purchases  FOMO, anchoring, emotional spending, and more.</div>
+          <div style="margin-top:16px; color:#ff8c42; font-size:13px; font-weight:600;">Explore →</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer>SpendSmart  making financial decisions less painful, one purchase at a time.</footer>
+
+  <script src="scripts/script.js"></script>
+</body>
+</html>

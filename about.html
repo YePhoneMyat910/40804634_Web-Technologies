@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendSmart — About</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f1a;
+      --card: #161828;
+      --border: rgba(255,255,255,0.1);
+      --purple: #7c6bff;
+      --green: #00d4a0;
+      --orange: #ff8c42;
+      --white: #eeeef8;
+      --muted: rgba(238,238,248,0.5);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* --- HEADER --- */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .logo-mark {
+      background: var(--purple);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-name .accent { color: var(--purple); }
+
+    nav { display: flex; gap: 8px; }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      background: rgba(124,107,255,0.15);
+      color: var(--purple);
+    }
+
+    /* --- HERO --- */
+    .hero {
+      text-align: center;
+      padding: 70px 20px 50px;
+    }
+
+    .eyebrow {
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--purple);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* --- CONTENT --- */
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .card p + p { margin-top: 12px; }
+
+    /* --- STATS ROW --- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--purple);
+    }
+
+    .stat-box .label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* --- PHILOSOPHY PILLS --- */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      background: rgba(124,107,255,0.12);
+      color: var(--purple);
+      border: 1px solid rgba(124,107,255,0.25);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* --- CTA --- */
+    .cta {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .btn {
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.85; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: 1fr; }
+      header { padding: 14px 16px; }
+      nav a span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">
+      <div class="logo-mark">$</div>
+      <span class="logo-name">SPEND<span class="accent">SMART</span></span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="learn.html">Learn</a>
+      <a href="psychology.html">Psychology</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">⬥ OUR STORY ⬥</div>
+    <h1>We built the tool we <em>wished</em> existed</h1>
+    <p>SpendSmart was born from one question: "Should I actually buy this?"</p>
+  </section>
+
+  <div class="content">
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="num">3</div>
+        <div class="label">Powerful Tools</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">7%</div>
+        <div class="label">Avg Investment Return</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">∞</div>
+        <div class="label">Bad Buys Prevented</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🤔 The Problem</h2>
+      <p>
+        Every day we make spending decisions based on one number , the price tag.
+        But that's only half the story. The real cost includes your time, your future wealth and everything else you could have done with that money.
+      </p>
+      <p>
+        We impulse buy, we justify bad purchases and we ignore the compound effect of small daily spends. SpendSmart fixes that.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>💡 Our Philosophy</h2>
+      <p>
+        We believe three ideas can change how you spend money forever:
+      </p>
+      <div class="pills">
+        <span class="pill">⏳ Opportunity Cost</span>
+        <span class="pill">📐 Cost Per Use</span>
+        <span class="pill">🔮 Compound Thinking</span>
+        <span class="pill">🧠 Behavioral Awareness</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ How It Works</h2>
+      <p>
+        Enter your income and what you want to buy. SpendSmart instantly shows you how many hours of your life the purchase costs what the money could grow into if invested and what realworld things you're trading away.
+      </p>
+      <p>
+        We keep it fun with Spirit Animals and a Hype Man  because finance doesn't have to be boring.
+      </p>
+    </div>
+
+    <div class="cta">
+      <a href="index.html" class="btn">Try SpendSmart Now →</a>
+    </div>
+
+  </div>
+
+  <footer>SpendSmart — making financial decisions less painful, one purchase at a time.</footer>
+
+</body>
+</html>

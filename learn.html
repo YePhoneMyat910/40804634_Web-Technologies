@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendSmart — Learn</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f1a;
+      --card: #161828;
+      --border: rgba(255,255,255,0.1);
+      --purple: #7c6bff;
+      --green: #00d4a0;
+      --orange: #ff8c42;
+      --white: #eeeef8;
+      --muted: rgba(238,238,248,0.5);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .logo-mark {
+      background: var(--purple);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-name .accent { color: var(--purple); }
+
+    nav { display: flex; gap: 8px; }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      background: rgba(124,107,255,0.15);
+      color: var(--purple);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 70px 20px 50px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em { font-style: normal; color: var(--green); }
+
+    .hero p { color: var(--muted); font-size: 1.1rem; }
+
+    /* --- LESSON GRID --- */
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* --- TOPIC TABS --- */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab:hover, .tab.active {
+      background: rgba(0,212,160,0.12);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* --- LESSON CARD --- */
+    .lesson {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .lesson:hover { border-color: var(--purple); }
+
+    .lesson.open { border-color: var(--green); }
+
+    .lesson-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .lesson-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lesson-icon {
+      font-size: 1.8rem;
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lesson-title { font-size: 1.05rem; font-weight: 600; }
+    .lesson-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    .chevron {
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform 0.3s;
+    }
+
+    .lesson.open .chevron { transform: rotate(180deg); }
+
+    .lesson-body {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .lesson.open .lesson-body { display: block; }
+
+    .lesson-body p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    /* --- FORMULA BOX --- */
+    .formula {
+      background: rgba(124,107,255,0.1);
+      border: 1px solid rgba(124,107,255,0.25);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-family: monospace;
+      font-size: 15px;
+      color: var(--purple);
+      margin: 14px 0;
+    }
+
+    /* --- EXAMPLE BOX --- */
+    .example {
+      background: rgba(0,212,160,0.08);
+      border-left: 3px solid var(--green);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+
+    .example strong { color: var(--green); display: block; margin-bottom: 6px; font-size: 13px; letter-spacing: 1px; }
+    .example p { color: var(--muted); margin: 0; font-size: 14px; }
+
+    /* --- QUICK FACTS --- */
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .fact {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+    }
+
+    .fact .num { font-size: 1.5rem; font-weight: 700; color: var(--orange); }
+    .fact .desc { color: var(--muted); margin-top: 4px; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 14px 16px; }
+      .facts { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">
+      <div class="logo-mark">$</div>
+      <span class="logo-name">SPEND<span class="accent">SMART</span></span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="learn.html" class="active">Learn</a>
+      <a href="psychology.html">Psychology</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">⬥ FINANCIAL EDUCATION ⬥</div>
+    <h1>Learn the ideas behind <em>SpendSmart</em></h1>
+    <p>Simple concepts that will change how you think about money.</p>
+  </section>
+
+  <div class="content">
+
+    <div class="tabs">
+      <div class="tab active">All Topics</div>
+      <div class="tab">⏳ Investing</div>
+      <div class="tab">📐 Cost Per Use</div>
+      <div class="tab">🔮 Opportunity Cost</div>
+    </div>
+
+    <!-- Lesson 1 -->
+    <div class="lesson" onclick="toggleLesson(this)">
+      <div class="lesson-top">
+        <div class="lesson-left">
+          <div class="lesson-icon">🔮</div>
+          <div>
+            <div class="lesson-title">What is Opportunity Cost?</div>
+            <div class="lesson-sub">The hidden cost of every decision you make</div>
+          </div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <p>
+          Every time you spend money, you're also choosing <em>not</em> to spend it on something else.
+          That "something else" is your opportunity cost. It's the value of the best alternative you gave up.
+        </p>
+        <div class="formula">Opportunity Cost = Value of Next Best Alternative</div>
+        <div class="example">
+          <strong>💡 REAL EXAMPLE</strong>
+          <p>You spend $1,000 on shoes. The opportunity cost isn't just $1,000 — it's also: 1 month of groceries, 2 months of savings, or $7,600 in 30 years if invested at 7%.</p>
+        </div>
+        <p>SpendSmart's Trade-Off Menu shows you this exact comparison in real time.</p>
+      </div>
+    </div>
+
+    <!-- Lesson 2 -->
+    <div class="lesson" onclick="toggleLesson(this)">
+      <div class="lesson-top">
+        <div class="lesson-left">
+          <div class="lesson-icon">📈</div>
+          <div>
+            <div class="lesson-title">Compound Interest Explained</div>
+            <div class="lesson-sub">Why the Time Machine numbers grow so fast</div>
+          </div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <p>
+          Compound interest means you earn returns not just on your original money — but also on your previous returns.
+          It's interest on interest, and over time it becomes incredibly powerful.
+        </p>
+        <div class="formula">A = P × (1 + r)^t</div>
+        <p>Where P = starting amount, r = annual rate, t = years.</p>
+        <div class="facts">
+          <div class="fact">
+            <div class="num">$1,000</div>
+            <div class="desc">invested today at 7% becomes $7,612 in 30 years</div>
+          </div>
+          <div class="fact">
+            <div class="num">$5/day</div>
+            <div class="desc">saved for 30 years = over $185,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lesson 3 -->
+    <div class="lesson" onclick="toggleLesson(this)">
+      <div class="lesson-top">
+        <div class="lesson-left">
+          <div class="lesson-icon">📐</div>
+          <div>
+            <div class="lesson-title">Cost Per Use Thinking</div>
+            <div class="lesson-sub">How to know if something is actually worth buying</div>
+          </div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <p>
+          Price per use is a smarter way to evaluate a purchase than looking at the sticker price alone.
+          A $200 item you use 200 times costs $1 per use. A $20 item you use once costs $20 per use.
+        </p>
+        <div class="formula">Cost Per Use = Total Price ÷ Number of Uses</div>
+        <div class="example">
+          <strong>💡 REAL EXAMPLE</strong>
+          <p>A $300 gym membership used 3 times = $100 per visit. But used 100 times = $3 per visit. Usage is everything.</p>
+        </div>
+        <p>This is why SpendSmart asks how often you'll realistically use something — not just once!</p>
+      </div>
+    </div>
+
+    <!-- Lesson 4 -->
+    <div class="lesson" onclick="toggleLesson(this)">
+      <div class="lesson-top">
+        <div class="lesson-left">
+          <div class="lesson-icon">📊</div>
+          <div>
+            <div class="lesson-title">Why We Use 7% Return</div>
+            <div class="lesson-sub">Where that number comes from</div>
+          </div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="lesson-body">
+        <p>
+          The US stock market has averaged roughly 10% annual returns over the last century.
+          After accounting for inflation (around 3%), that leaves a real return of about 7%.
+        </p>
+        <p>
+          This 7% figure is widely used by financial planners as a conservative but realistic long-term expectation
+          for a diversified index fund investment. It's not guaranteed — but it's a solid benchmark.
+        </p>
+        <div class="example">
+          <strong>📌 NOTE</strong>
+          <p>Past returns don't guarantee future results. 7% is an estimate for educational purposes — not financial advice.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>SpendSmart — making financial decisions less painful, one purchase at a time.</footer>
+
+  <script>
+    function toggleLesson(el) {
+      el.classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>
